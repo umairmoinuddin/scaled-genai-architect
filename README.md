@@ -1,5 +1,11 @@
 # SCALED • GenAI architecture and governance
 
+[Run the architecture review](https://umairmoinuddin.github.io/scaled-genai-architect/) · [Project walkthroughs](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/PROJECTS.md)
+
+**Applied AI architecture · Human-in-the-loop evaluation · Release governance**
+
+Inspect the nine design gates, simulate a failed access check and export a review record. Completing the checklist routes it to a person. The simulator cannot authorize deployment.
+
 [![Six stages of SCALED](slides/slide-1.png)](slides/)
 
 I use SCALED to ask six questions before a team commits to an AI design. What decision belongs to the user? Which sources can the application read? What must it refuse? How long can the user wait? What evidence would change our mind? Who can stop a rollout?

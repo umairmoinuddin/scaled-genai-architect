@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCALED · Umair Moinuddin</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 system-ui;background:#f6f5ef;color:#122e32;margin:auto;padding:22px 5vw 45px;max-width:1120px}header,footer,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header,footer{border-bottom:1px solid #b4c6c3;padding:16px 0}footer{margin-top:25px;border-top:1px solid #b4c6c3;border-bottom:0;font-size:15px}a{color:#00695c}h1{font:500 clamp(36px,5vw,64px)/1.05 Georgia;letter-spacing:-.035em;margin:34px 0 14px}p{max-width:745px}small{font:600 13px/1.4 monospace;letter-spacing:.06em}article,.panel{background:white;border:1px solid #d4dfd9;padding:22px;border-radius:14px}.panel{background:#103f40;color:white;margin:20px 0}.panel strong{font-size:26px;color:#bcf2db}button,select,input{font:inherit;max-width:100%;border:1px solid #8aaba4;padding:9px 12px;border-radius:7px;background:#fff;color:#174544}button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#17625b;color:white}section{display:grid;gap:14px;grid-template-columns:1fr 1fr}h2{font-size:23px;margin:6px 0 14px}.score{font:44px Georgia;line-height:1.25}.row{display:grid;grid-template-columns:1fr 46px 70px;gap:8px;padding:10px 0;border-bottom:1px solid #d5e3db}.row b:last-child{font-size:14px}.row:first-of-type{font-weight:bold}label{display:block;margin:10px 0}input[type=text]{width:100%}input[type=checkbox]{accent-color:#007464;width:18px;height:18px}summary{cursor:pointer;padding:12px 0;font-weight:600}details{border-top:1px solid #c8d9d1}details p{margin:5px 0}summary span{float:right;color:#006558;font:15px monospace;margin:5px}summary span.bad{color:#a33b1a}progress{width:100%;accent-color:#007564} @media(max-width:660px){section{grid-template-columns:1fr}body{font-size:16px}article{padding:15px}summary span{float:none;display:block;margin:0}}
+</style><header><small>UMAIR MOINUDDIN &nbsp; / &nbsp; SCALED</small><a href="https://github.com/umairmoinuddin/scaled-genai-architect">View source ↗</a></header><main><h1>Would you approve this pilot?</h1><p>A policy assistant has a cached answer after a user loses access. Work through nine architecture checks before requesting human review. Use fictional evidence only. Nothing is uploaded.</p>
+<div class="bar"><button id="fail">Simulate failed revocation</button><button id="pass">Load complete example</button><button id="reset">Reset</button></div>
+<div class="panel" aria-live="polite"><div class="bar"><strong id="decision"></strong><small id="count"></small></div><p id="reason"></p></div>
+<article><div class="bar"><h2>Policy reader · Pilot review</h2><button id="export">Download JSON</button></div><div id="gates"></div></article><p>Each check requires a named owner, evidence, a next test and verified status. A complete record still needs a human decision. The examples are simulated.</p></main>
+<footer><span>Browser simulation · No external actions</span><a href="https://github.com/umairmoinuddin/umairmoinuddin/blob/main/PROJECTS.md">More project walkthroughs ↗</a></footer>
+<script>const el=id=>document.getElementById(id);
+
+const template= {
+  "candidate": "policy-reader-v1",
+  "environment": "proposed pilot",
+  "gates": {
+    "topology": {
+      "owner": "Architect",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Compare direct lookup with generation"
+    },
+    "scope": {
+      "owner": "Product",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Approve exclusions"
+    },
+    "data": {
+      "owner": "Data owner",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Revoke access on a warm cache"
+    },
+    "eval_first": {
+      "owner": "Reviewer",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Freeze unseen examples"
+    },
+    "prompt": {
+      "owner": "Engineer",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Review tool contracts"
+    },
+    "iterate": {
+      "owner": "Evaluator",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Measure cost per success"
+    },
+    "secure": {
+      "owner": "Security",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Confirm no restricted text reaches context"
+    },
+    "instrument": {
+      "owner": "Operations",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Test alert delivery"
+    },
+    "canary": {
+      "owner": "Release lead",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Rehearse rollback"
+    }
+  }
+}
+, labels=['System design','Decision scope','Data access','Evaluation set','Prompt and tool contract','Cost and iteration','Security','Monitoring','Canary release'];
+let doc;
+function draw(){
+ let n=0;
+ Object.entries(doc.gates).forEach(([key,g])=>{
+ const ready=g.status==='verified'&&[g.owner,g.evidence,g.next_test].every(v=>!['','unknown','pending','tbd','n/a','none','unassigned','-'].includes(v.trim().toLowerCase()));
+ el(key).textContent=ready?'Complete':g.status==='failed'?'Failed':'Missing evidence';
+ el(key).className=ready?'':'bad';if(ready)n++;
+ });
+ el('decision').textContent=n===9?'Human review':'Hold';
+ el('count').textContent=n+' / 9 checks complete';
+ el('reason').textContent=doc.gates.data.status==='failed'?'Access persisted after revocation. Clear the stale entry and repeat the read under the new role.':n===9?'An independent reviewer can now inspect the record. No deployment was authorized.':'Open each incomplete check to inspect the next test.';
+}
+function load(mode){
+ doc=structuredClone(template);el('gates').replaceChildren();
+ Object.entries(doc.gates).forEach(([key,g],i)=>{
+ if(mode!=='reset'){g.status='verified';g.evidence='Synthetic test '+(i+1)+' passed'}
+ if(mode==='fail'&&key==='data'){g.status='failed';g.evidence='A revoked user still received a cached answer.'}
+ let item=document.createElement('details'); item.open=key==='data';
+ item.innerHTML='<summary><span id="'+key+'"></span>0'+(i+1)+' · '+labels[i]+'</summary>';
+ for(let [field,label] of Object.entries({owner:'Owner',status:'Status',evidence:'Evidence',next_test:'Next test'})){
+ let l=document.createElement('label');l.textContent=label+' ';
+ let input=document.createElement(field==='status'?'select':'input');
+ if(field==='status'){for(const v of ['missing','failed','verified'])input.add(new Option(v,v))}else input.type='text';
+ input.value=g[field];input.oninput=()=>{g[field]=input.value;draw()};l.append(input);item.append(l)}
+ el('gates').append(item);
+ });draw();
+}
+for(const mode of ['fail','pass','reset'])el(mode).onclick=()=>load(mode);
+el('export').onclick=()=>{const a=document.createElement('a');a.download='pilot-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+load('fail');
+</script></html>
