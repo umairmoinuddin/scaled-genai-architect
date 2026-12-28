@@ -1,5 +1,7 @@
 # SCALED • GenAI architecture and governance
 
+[![Who can approve the rollout? Missing proof 8 of 9, Verify revocation 9 of 9, Next decision Human review. Complete evidence opens human review. Approval stays with the reviewer.](story.png)](https://umairmoinuddin.github.io/scaled-genai-architect/)
+
 [Run the architecture review](https://umairmoinuddin.github.io/scaled-genai-architect/) · [Project walkthroughs](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/PROJECTS.md)
 
 **Applied AI architecture · Human-in-the-loop evaluation · Release governance**
