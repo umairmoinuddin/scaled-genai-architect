@@ -14,6 +14,14 @@ I use SCALED to ask six questions before a team commits to an AI design. What de
 
 [Open the skill](skills/scaled-architect/SKILL.md) · [Present the four slides](slides/) · [Review the OWASP mapping](skills/scaled-architect/references/threats.md) · [Try a design review](examples/revocation.md)
 
+## My engineering decisions
+
+- **Design** — I designed nine checks to help an architecture reviewer decide whether an AI pilot has enough evidence to proceed to human review.
+- **Implementation** — I implemented the [review checker](skills/scaled-architect/scripts/check_gates.py) and a simulator that lets reviewers inspect missing evidence.
+- **AI assistance** — I used AI to help write the review guidance, build the software and create the diagrams.
+- **What failed** — In the [revocation scenario](examples/revocation.md), the team lacked evidence that a cached document would become inaccessible after access changed. I kept the pilot on hold.
+- **Before production** — I’d attach a timestamped revocation test to each release and require a named owner to approve the rollout.
+
 ## How I approach a deployment
 
 ![SCALED design stages above the application request path and operating feedback loop](architecture.png)
