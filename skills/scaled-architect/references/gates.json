@@ -1,0 +1,60 @@
+{
+  "candidate": "draft-v1",
+  "environment": "design",
+  "gates": {
+    "topology": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    },
+    "scope": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    },
+    "data": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    },
+    "eval_first": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    },
+    "prompt": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    },
+    "iterate": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    },
+    "secure": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    },
+    "instrument": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    },
+    "canary": {
+      "owner": "",
+      "status": "missing",
+      "evidence": "",
+      "next_test": ""
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Snowflake design notes
+
+Use only components that solve an identified problem. For structured questions first consider a governed view and a parameterized query. For ambiguous metrics, define the semantic contract before delegating SQL generation. For document search, define corpus ownership, current revision, refresh lag and revocation behavior.
+
+- Map authenticated identity to tenant and role in trusted application code. Test effective roles against the actual data path, including an unmapped identity. A WHERE clause supplied by a language model cannot authorize data.
+- [Cortex Search uses owner’s rights](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/query-cortex-search-service). Access to the service can expose indexed content beyond a caller’s base-table visibility. Limit the indexed corpus and service access, isolate security domains, and reauthorize current records before returning text to a model. Test revocation while the index is stale.
+- For Cortex agents or MCP tools, document the calling principal, permitted operations, input schema, output bounds and side effects for each tool. A read-only annotation does not replace grants or server enforcement. Default to no write path.
+- [Query history](https://docs.snowflake.com/en/sql-reference/functions/query_history) can support execution timing, bytes scanned and queue analysis. Tag reviewed workload groups without private identifiers. Measure model quality against labeled examples separately. Do not infer answer quality from a successful query.
+- Size compute from a measured load profile. Compare cold and warm runs. Treat model, warehouse and network costs separately. Rehearse a versioned application rollback and verify the previous authorization behavior. Feature flags, response targets and rollback times are design choices, not platform guarantees.

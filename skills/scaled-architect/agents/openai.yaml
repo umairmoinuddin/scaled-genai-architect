@@ -1,0 +1,4 @@
+interface:
+  display_name: "SCALED GenAI Architect"
+  short_description: "Design and review a governed GenAI application"
+  default_prompt: "Use $scaled-architect to review my application and produce a SCALED blueprint with evidence and rollout gates."

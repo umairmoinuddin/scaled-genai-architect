@@ -1,0 +1,11 @@
+# Output contract
+
+1. **Decision memo.** Name the user, decision, owner, exclusions, non-AI alternative and reason to use or defer a model. Tag statements as observed, proposed or unknown.
+2. **System view.** Draw a Mermaid diagram or accessible text sequence. Show client, authenticated session, policy and orchestration, data or tools, model, output validation, telemetry and fallback. Label each trust boundary and identify the principal at each hop. Show a success and denial with concrete example values.
+3. **SCALED table.** Give Scope, Connect, Align, Latency, Evaluate and Deploy one row each. Include the decision, accountable owner, evidence, failure response and next test. Separate measured metrics from targets.
+4. **Governance matrix.** Cross build time and runtime with technical controls and governance process. Each quadrant needs a risk, a control, an owner, an evidence source and a status. Trace each serious risk to a test and runtime signal.
+5. **Operating envelope.** Specify volume, concurrency, input freshness, timeouts, streaming, dependency order and fallback. Budget end-to-end latency and cost per successful decision including unsuccessful attempts. Do not add independent p95s as a measured percentile. Define redaction, retention and alert ownership.
+6. **Evaluation plan.** Version the model, prompts, tools, policy and test data. Include positive, denial, ambiguous, stale, replay, outage and adversarial scenarios with independent answers. Define denominators, critical failures, uncertainty and human adjudication. A judge model requires calibration against reviewers. Keep held-out cases separate.
+7. **Release record.** Cover nine decisions in gates.json. Use observed evidence from the specified candidate and environment. Record failure-first tests, approving roles, staged exposure, stop triggers, rollback or compensation and outstanding gaps. Give the smallest next action with owner and acceptance condition.
+
+The gate statuses are missing, failed and verified. A field is verified only when the recorded evidence supports the precise scope and version. An unknown value is not a pass. If the system has no tool writes, verify that the capability is absent instead of marking a blank row complete. Never invent a reviewer or measured value.

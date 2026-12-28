@@ -1,0 +1,60 @@
+{
+  "candidate": "policy-reader-v1",
+  "environment": "proposed pilot",
+  "gates": {
+    "topology": {
+      "owner": "Architect",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Compare direct lookup with generation"
+    },
+    "scope": {
+      "owner": "Product",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Approve exclusions"
+    },
+    "data": {
+      "owner": "Data owner",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Revoke access on a warm cache"
+    },
+    "eval_first": {
+      "owner": "Reviewer",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Freeze unseen examples"
+    },
+    "prompt": {
+      "owner": "Engineer",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Review tool contracts"
+    },
+    "iterate": {
+      "owner": "Evaluator",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Measure cost per success"
+    },
+    "secure": {
+      "owner": "Security",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Confirm no restricted text reaches context"
+    },
+    "instrument": {
+      "owner": "Operations",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Test alert delivery"
+    },
+    "canary": {
+      "owner": "Release lead",
+      "status": "missing",
+      "evidence": "",
+      "next_test": "Rehearse rollback"
+    }
+  }
+}
