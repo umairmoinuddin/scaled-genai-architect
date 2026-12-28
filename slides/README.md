@@ -1,39 +1,21 @@
 # SCALED architecture and governance
 
-## SCALED for GenAI applications
+[Download the editable PowerPoint](SCALED.pptx) · [Use the architecture skill](../skills/scaled-architect/SKILL.md)
 
-![Six decisions shape how an application moves from a proposal to a controlled release.](slide-1.png)
+## Architecture blueprint
 
-Start with the decision a person needs to make.
+![Scope, Connect, Align, Latency, Evaluate and Deploy](slide-1.png)
 
-## How a request moves through the application
+## AI governance
 
-![The application checks permissions before retrieval and validates the result before delivery.](slide-2.png)
-
-A model can propose an action. The application decides whether to allow it.
-
-## Governance before and after release
-
-![Each control needs a named owner and a way to check that it works.](slide-3.png)
-
-Keep a decision record with the owner, test result, remaining risk and next review.
+![Technical and governance controls before and after deployment](slide-2.png)
 
 ## Test-driven agent development
 
-![Define expected behavior before writing the first prompt. Review all nine gates as the design changes.](slide-4.png)
+![Nine review gates from topology to canary](slide-3.png)
 
-A critical access failure blocks release at any average score.
+## Threat matrix
 
-## Three OWASP lists guide the threat review
+![Ten LLM risks, three MCP scenarios and four multi-agent scenarios](slide-4.png)
 
-![One failure can involve several categories. Record the evidence once and link the relevant risks.](slide-5.png)
-
-The full review guide maps 30 questions to evidence across the three lists.
-
-## A release decision after access changes
-
-![Suppose a user loses access to a document while its search result remains cached.](slide-6.png)
-
-The next test belongs to the data owner and the engineer who controls retrieval.
-
-[Threat review and sources](../skills/scaled-architect/references/threats.md)
+[Explore the expanded review questions and OWASP sources](../skills/scaled-architect/references/threats.md). The risk scenarios are illustrative. This is an independent framework by Umair Moinuddin.

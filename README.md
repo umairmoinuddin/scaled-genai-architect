@@ -1,10 +1,10 @@
 # SCALED • GenAI architecture and governance
 
-[![Six stages of SCALED](cover.png)](slides/)
+[![Six stages of SCALED](slides/slide-1.png)](slides/)
 
 I use SCALED to ask six questions before a team commits to an AI design. What decision belongs to the user? Which sources can the application read? What must it refuse? How long can the user wait? What evidence would change our mind? Who can stop a rollout?
 
-[Open the skill](skills/scaled-architect/SKILL.md) · [Present the six slides](slides/) · [Review the OWASP mapping](skills/scaled-architect/references/threats.md) · [Try a design review](examples/revocation.md)
+[Open the skill](skills/scaled-architect/SKILL.md) · [Present the four slides](slides/) · [Review the OWASP mapping](skills/scaled-architect/references/threats.md) · [Try a design review](examples/revocation.md)
 
 ## How I approach a deployment
 
@@ -43,6 +43,6 @@ The example deliberately returns HOLD (exit 1). A complete record returns HUMAN_
 
 ## Origins
 
-SCALED and the [nine TDAD gates](skills/scaled-architect/references/tdad.md) reflect my approach to architecture reviews. The interview style draws on Matt Pocock’s [Grill Me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [Grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling). The OWASP mapping links to each source edition. This independent project includes AI-assisted writing, software and artwork.
+SCALED and the [nine TDAD gates](skills/scaled-architect/references/tdad.md) reflect my approach to architecture reviews. The interview style draws on Matt Pocock’s [Grill Me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) and [Grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling). The OWASP mapping links to each source edition. This independent project includes AI-assisted writing, software and diagrams.
 
 Umair Moinuddin

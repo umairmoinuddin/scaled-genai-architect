@@ -4,7 +4,7 @@ These are 30 overlapping review prompts across three sources. They are not 30 fi
 
 ## Corrections to the original matrix
 
-- The draft contained 16 rows under a heading that promised 17. The ten LLM rows follow the 2025 sequence. Use the broader concepts of data and model poisoning for LLM04, vectors and embeddings for LLM08, and misinformation for LLM09.
+- The original template has 17 scenarios. Its assessment banner obscured the final row, MAAS-04 (context pollution), which maps to ASI06. The revised slide displays all 17. The ten LLM rows follow the 2025 sequence. Use the broader concepts of data and model poisoning for LLM04, vectors and embeddings for LLM08, and misinformation for LLM09.
 - Local MCP-01, MCP-02 and MCP-03 map primarily to MCP03, MCP07 and MCP10 in the linked 2025 project. Keep the year with an exported identifier. An annotation about read-only behavior does not prove authorization or establish that a bypass occurred.
 - Local MAAS-01 maps to ASI01, ASI07 and ASI08. MAAS-02 maps to ASI02 and ASI03. MAAS-03 maps to LLM10 and ASI08. These are local scenarios. The [agentic project](https://genai.owasp.org/agentic-applications-2026/) now covers risks specific to agents.
 - Do not treat [the system prompt as a secret](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/). Remove sensitive values from instructions, authorize outside the model and minimize logging. Use approved action summaries and outcome codes instead of hidden reasoning.
