@@ -2,6 +2,8 @@
 
 [Download the editable PowerPoint](SCALED.pptx) · [Use the architecture skill](../skills/scaled-architect/SKILL.md)
 
+![SCALED lifecycle, request path and operations](../architecture.png)
+
 ## Architecture blueprint
 
 ![Scope, Connect, Align, Latency, Evaluate and Deploy](slide-1.png)
